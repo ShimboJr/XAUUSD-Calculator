@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Gold FX Trade Calculator — Instantly calculate Stop Loss, Take Profit, and Break Even levels for XAUUSD trades." />
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="./manifest.json" />
+
+  <!-- PWA / Theme Meta -->
+  <meta name="theme-color" content="#e6a817" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="application-name" content="Gold FX Calc" />
+
+  <!-- Apple PWA Meta -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Gold FX Calc" />
+  <link rel="apple-touch-icon" href="./icons/icon-180.png" />
+
+  <title>Gold FX Trade Calculator | XAUUSD</title>
+
+  <!-- Bootstrap 5 CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- Background glow orbs -->
+  <div class="bg-orb bg-orb--gold" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb--blue" aria-hidden="true"></div>
+
+  <main class="main-wrapper d-flex align-items-center justify-content-center" role="main">
+    <div class="container px-3">
+      <div class="row justify-content-center">
+        <div class="col-12 col-sm-10 col-md-8 col-lg-6 col-xl-5">
+
+          <!-- Header -->
+          <header class="app-header text-center mb-4">
+            <div class="gold-icon mb-3" aria-hidden="true">
+              <i class="bi bi-currency-dollar"></i>
+            </div>
+            <h1 class="app-title">Gold FX Trade Calculator</h1>
+            <!-- <p class="app-subtitle">
+              Enter your trade entry price and select <strong>Buy</strong> or <strong>Sell</strong>
+              to calculate your SL, TP, and Break Even levels.
+            </p> -->
+          </header>
+
+          <!-- Calculator Card -->
+          <div class="calculator-card">
+
+            <!-- Ticker Strip -->
+            <div class="ticker-strip" aria-label="Instrument">
+              <span class="ticker-label">XAU/USD</span>
+              <span class="ticker-dot" aria-hidden="true">●</span>
+              <span class="ticker-badge">GOLD</span>
+            </div>
+
+            <!-- Entry Price Input -->
+            <div class="input-section">
+              <label for="entryPrice" class="form-label input-label">
+                <i class="bi bi-graph-up me-2" aria-hidden="true"></i>Entry Price
+              </label>
+              <div class="input-group-wrapper">
+                <span class="input-prefix" aria-hidden="true">$</span>
+                <input type="number" id="entryPrice" class="form-control price-input" placeholder="e.g. 4643.14"
+                  step="0.01" min="0.01" inputmode="decimal" autocomplete="off" aria-label="Entry Price"
+                  aria-describedby="entryPriceError" />
+              </div>
+              <div id="entryPriceError" class="error-message" role="alert" aria-live="polite" hidden>
+                <i class="bi bi-exclamation-circle me-1" aria-hidden="true"></i>
+                Please enter a valid Entry Price greater than 0.
+              </div>
+            </div>
+
+            <!-- Trade Direction Buttons -->
+            <div class="trade-buttons" role="group" aria-label="Select trade direction">
+              <button id="buyBtn" class="trade-btn trade-btn--buy" type="button" aria-pressed="false"
+                aria-label="Calculate BUY trade">
+                <span class="btn-icon" aria-hidden="true"><i class="bi bi-arrow-up-circle-fill"></i></span>
+                <span class="btn-label">BUY</span>
+              </button>
+              <button id="sellBtn" class="trade-btn trade-btn--sell" type="button" aria-pressed="false"
+                aria-label="Calculate SELL trade">
+                <span class="btn-icon" aria-hidden="true"><i class="bi bi-arrow-down-circle-fill"></i></span>
+                <span class="btn-label">SELL</span>
+              </button>
+            </div>
+
+            <!-- Reset Button -->
+            <div class="reset-wrapper">
+              <button id="resetBtn" class="reset-btn" type="button" aria-label="Clear and reset the calculator">
+                <i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i>
+                Clear / Reset
+              </button>
+            </div>
+
+          </div>
+          <!-- / Calculator Card -->
+
+          <!-- Results Panel -->
+          <section id="resultsSection" class="results-panel" aria-live="polite" aria-label="Trade calculation results"
+            hidden>
+            <div class="results-header">
+              <span id="resultsDirectionBadge" class="direction-badge" aria-label="Trade direction"></span>
+              <h2 class="results-title">TRADE RESULTS</h2>
+            </div>
+
+            <div class="results-grid">
+
+              <!-- Entry Price Result -->
+              <div class="result-card result-card--entry">
+                <div class="result-icon" aria-hidden="true"><i class="bi bi-pin-angle-fill"></i></div>
+                <div class="result-content">
+                  <span class="result-label">Entry Price</span>
+                  <span id="resEntryPrice" class="result-value" aria-label="Entry Price value"></span>
+                </div>
+              </div>
+
+              <!-- Stop Loss Result -->
+              <div class="result-card result-card--sl">
+                <div class="result-icon" aria-hidden="true"><i class="bi bi-shield-x"></i></div>
+                <div class="result-content">
+                  <span class="result-label">Stop Loss <span class="result-tag">SL</span></span>
+                  <span id="resStopLoss" class="result-value" aria-label="Stop Loss value"></span>
+                </div>
+                <div class="result-delta" id="resSLDelta" aria-label="SL distance from entry"></div>
+              </div>
+
+              <!-- Take Profit Result -->
+              <div class="result-card result-card--tp">
+                <div class="result-icon" aria-hidden="true"><i class="bi bi-bullseye"></i></div>
+                <div class="result-content">
+                  <span class="result-label">Take Profit <span class="result-tag">TP</span></span>
+                  <span id="resTakeProfit" class="result-value" aria-label="Take Profit value"></span>
+                </div>
+                <div class="result-delta" id="resTPDelta" aria-label="TP distance from entry"></div>
+              </div>
+
+              <!-- Break Even Result -->
+              <div class="result-card result-card--be">
+                <div class="result-icon" aria-hidden="true"><i class="bi bi-dash-circle-fill"></i></div>
+                <div class="result-content">
+                  <span class="result-label">Break Even <span class="result-tag">BE</span></span>
+                  <span id="resBreakEven" class="result-value" aria-label="Break Even value"></span>
+                </div>
+                <div class="result-delta" id="resBEDelta" aria-label="BE distance from entry"></div>
+              </div>
+
+            </div>
+          </section>
+          <!-- / Results Panel -->
+
+          <!-- Footer -->
+          <footer class="app-footer text-center mt-4" role="contentinfo">
+            <p class="footer-note">
+              <i class="bi bi-info-circle me-1" aria-hidden="true"></i>
+              For informational use only. Always manage your risk responsibly.
+            </p>
+          </footer>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Application Script -->
+  <script src="script.js"></script>
+</body>
+
+</html>
